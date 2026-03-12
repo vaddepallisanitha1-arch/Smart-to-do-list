@@ -1,42 +1,60 @@
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 function saveTasks(){
-localStorage.setItem("tasks", JSON.stringify(tasks));
+
+localStorage.setItem("tasks",JSON.stringify(tasks));
+
 }
 
 function displayTasks(){
 
-let list = document.getElementById("taskList");
+let list=document.getElementById("taskList");
 
-list.innerHTML = "";
+list.innerHTML="";
 
 tasks.forEach((task,index)=>{
 
-let li = document.createElement("li");
+let li=document.createElement("li");
 
 if(task.completed){
+
 li.classList.add("completed");
+
 }
 
-li.innerHTML = `
+li.innerHTML=`
+
 <strong>${task.text}</strong><br>
+
 📅 ${task.date} ⏰ ${task.time}
+
+<br>
+
+Priority: ${task.priority}
+
 `;
 
-li.onclick = () => toggleTask(index);
+li.onclick=function(){
 
-let deleteBtn = document.createElement("button");
+toggleTask(index);
 
-deleteBtn.innerText = "Delete";
-
-deleteBtn.className = "delete";
-
-deleteBtn.onclick = (e)=>{
-e.stopPropagation();
-deleteTask(index);
 };
 
-li.appendChild(deleteBtn);
+let del=document.createElement("button");
+
+del.innerText="Delete";
+
+del.className="delete";
+
+del.onclick=function(e){
+
+e.stopPropagation();
+
+deleteTask(index);
+
+};
+
+li.appendChild(del);
 
 list.appendChild(li);
 
@@ -48,27 +66,37 @@ saveTasks();
 
 function addTask(){
 
-let text = document.getElementById("taskInput").value;
+let text=document.getElementById("taskInput").value;
 
-let date = document.getElementById("taskDate").value;
+let date=document.getElementById("taskDate").value;
 
-let time = document.getElementById("taskTime").value;
+let time=document.getElementById("taskTime").value;
+
+let priority=document.getElementById("taskPriority").value;
 
 if(text===""){
-alert("Please enter task");
+
+alert("Enter task");
+
 return;
+
 }
 
 tasks.push({
+
 text,
+
 date,
+
 time,
+
+priority,
+
 completed:false
+
 });
 
 document.getElementById("taskInput").value="";
-document.getElementById("taskDate").value="";
-document.getElementById("taskTime").value="";
 
 displayTasks();
 
@@ -84,7 +112,7 @@ displayTasks();
 
 function toggleTask(index){
 
-tasks[index].completed = !tasks[index].completed;
+tasks[index].completed=!tasks[index].completed;
 
 displayTasks();
 
